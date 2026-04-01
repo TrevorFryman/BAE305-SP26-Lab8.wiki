@@ -26,37 +26,37 @@ In this lab, you will experiment with the idea of PID control to stop your robot
 
 1. Install __PID_V2 Library__ in your Arduino IDE.
 
-> a. Open Library Manager (Tools->ManageLibraries->search for PID_V2).
+a. Open Library Manager (Tools->ManageLibraries->search for PID_V2).
 
-> b. Install the latest library by Brett Beauregard.
+b. Install the latest library by Brett Beauregard.
 
 2. Open your Robot's motor control sketch and modify it as follows:
 
-> a. Include the Library using (**#include <PID_v2.h>**).
+a. Include the Library using (**#include <PID_v2.h>**).
 
-> b. Declare the following variables as type **double** at the start of your sketch: setpoint, measurement, output, Kp, Ki, and Kd.
+b. Declare the following variables as type **double** at the start of your sketch: setpoint, measurement, output, Kp, Ki, and Kd.
 
-> c. Assign values to the following: setpoint (between 10cm and 20cm) and Kp (between 1 and 5). The rest get a value of 0.
+c. Assign values to the following: setpoint (between 10cm and 20cm) and Kp (between 1 and 5). The rest get a value of 0.
 
-> d. Before the setup function, create the PID instance by using the code ** PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, DIRECT);**
+d. Before the setup function, create the PID instance by using the code ** PID myPID(&measurement, &output, &setpoint, Kp, Ki, Kd, DIRECT);**
 
->* __The & is to give the PID points (positions in memory) for the variables.__
+>* _The & is to give the PID points (positions in memory) for the variables._
 
->* __The DIRECT parameter tells the PID that the process needs to be increased when the measurement is lower than the set point. REVERSE can be used when the process needs to decrease the output when the measurement is lower than the set point.__
+>* _The DIRECT parameter tells the PID that the process needs to be increased when the measurement is lower than the set point. REVERSE can be used when the process needs to decrease the output when the measurement is lower than the set point._
 
-> e. In the setup function, initialize the PID using the following:
+e. In the setup function, initialize the PID using the following:
 
 **myPID.SetTunings(Kp, Ki, Kd);**
 
-**myPID.SetMode(AUTOMATIC);
+**myPID.SetMode(AUTOMATIC);**
 
->> __The PID can also be set to MANUAL.__
+> _The PID can also be set to MANUAL._
 
-> f. Inside the loop function, run the PID after calculating the distance using: **myPID.Compute();**.
+f. Inside the loop function, run the PID after calculating the distance using: **myPID.Compute();**.
 
-> g. Print out the setpoint, measurement, and output values to the serial port.
+g. Print out the setpoint, measurement, and output values to the serial port.
 
-> h. Verify your code and solve any compilation errors.
+h. Verify your code and solve any compilation errors.
 
 ## Part 2 - Keep Your Distance
 > In this section, you will implement the PID controller into your robot's movement.
