@@ -61,7 +61,18 @@ h. Verify your code and solve any compilation errors.
 ## Part 2 - Keep Your Distance
 > In this section, you will implement the PID controller into your robot's movement.
 
-1. 
+1. Write a function that tells your robot to move forward or backward, depending on the distance that it reads.
+
+a. The PID library returns an output value from 0 to 255. Therefore, you must create a function that takes this output and moves your robot forward or backwards, depending on the object's location. If the object is moving towards your robot too fast or it becomes too close, the robot should move faster than the object to avoid being squished like a bug. 
+
+b. For a hint, use the _map function_ to adjust the PID output values of speed to -255 to 255.
+
+**(map(variable, mineValue, maxValue, newminValue, newmaxValue))**
+
+2. Tune your system by modifying Kp, Ki, and Kd. Test the system with your instructor.
+
+## Part 3 - Wall follower (optional)
+
 
 
 # Results
