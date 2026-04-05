@@ -73,7 +73,17 @@ b. For a hint, use the _map function_ to adjust the PID output values of speed t
 
 ## Part 3 - Wall follower (optional)
 
+> In this section, you will modify the PID and ultrasonic sensor location to allow your robot to follow along the wall at a constant distance.
 
+1. Modify your code so that the left and right wheels are able to spin at different speeds. 
+
+2. Set the sketch so that the left and right speeds depend on the output of the PID
+
+> Hint: Modify the map function and apply basic math
+
+3. Tune the PID controller
+
+4. Test the robot with your instructor. Try to get it to go as far as it can. 
 
 # Results
 
