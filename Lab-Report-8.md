@@ -86,7 +86,7 @@ b. For a hint, use the _map function_ to adjust the PID output values of speed t
 4. Test the robot with your instructor. Try to get it to go as far as it can. 
 
 # Results
-Tuning the settings for the PID controller in the code was pretty straight forward. Using the different inputs available for tuning the car, we were able to properly get our car to level out at a distance of 15 cm away from an object. We did encounter a few challenged when we first tried to get the car to stop. Originally, our car did not stop before contact with the wall when it was in a forward motion. To fix this, we started to change the PID controls so that it would take far less time to change from moving forward to reverse. After this issue was fixed, we ran into another, where the car would switch too quickly and start bobbing back and forth between over and under 15 cm distance from the wall. To fix this problem, we changed our code again to get a much shorter time to achieve steady state. After all these changes were made, we got a final working product using the PID values of Kp=7, Ki=3, and Kd=2. These values allowed our car to stabilize at 15 cm whether it was released at the edge of the wall or very far away. Dr. Jarro confirmed with our build that it indeed was working as intended. 
+ 
 ```
 
 #include <PID_v2.h> // Include added library to code
@@ -234,7 +234,6 @@ void leftMotor(int motorSpeed) //function for driving the left motor
   analogWrite(PWMB, abs(motorSpeed));  //now that the motor direction is set, drive it at the entered speed
 }
 ```
-# Discussion
 
 # Conclusion 
 Tuning the settings for the PID controller in the code was pretty straight forward. Using the different inputs available for tuning the car, we were able to properly get our car to level out at a distance of 15 cm away from an object. We did encounter a few challenged when we first tried to get the car to stop. Originally, our car did not stop before contact with the wall when it was in a forward motion. To fix this, we started to change the PID controls so that it would take far less time to change from moving forward to reverse. After this issue was fixed, we ran into another, where the car would switch too quickly and start bobbing back and forth between over and under 15 cm distance from the wall. To fix this problem, we changed our code again to get a much shorter time to achieve steady state. After all these changes were made, we got a final working product using the PID values of Kp=7, Ki=3, and Kd=2. These values allowed our car to stabilize at 15 cm whether it was released at the edge of the wall or very far away. Dr. Jarro confirmed with our build that it indeed was working as intended.
