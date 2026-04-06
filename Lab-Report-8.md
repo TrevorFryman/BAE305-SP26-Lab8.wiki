@@ -87,7 +87,8 @@ b. For a hint, use the _map function_ to adjust the PID output values of speed t
 
 # Results
  
-```
+Below is the final code with the parameters of the PID tweaked to make our robot work
+``` cpp
 
 #include <PID_v2.h> // Include added library to code
 
@@ -183,7 +184,7 @@ void loop()
   ```
 Below is the code used to complete part 2 of the lab manual
 
-``` 
+``` cpp
 x = (map(output, 0, 255, -255, 255)); // change the PID min and max values to the motors min and max values
   Serial.println(x);                    // This will in turn change the speed at which the robot moves
 
