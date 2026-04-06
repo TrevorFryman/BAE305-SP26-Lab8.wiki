@@ -181,6 +181,60 @@ void loop()
   Serial.print(Kd);
   Serial.print(", ");
   ```
+Below is the code used to complete part 2 of the lab manual
+
+``` 
+x = (map(output, 0, 255, -255, 255)); // change the PID min and max values to the motors min and max values
+  Serial.println(x);                    // This will in turn change the speed at which the robot moves
+
+
+    rightMotor(x);
+    leftMotor(x);
+ 
+}
+/********************************************************************************/
+void rightMotor(int motorSpeed)  //function for driving the right motor
+{
+  if (motorSpeed > 0)           //if the motor should drive forward (positive speed)
+  {
+    digitalWrite(AIN1, HIGH);   //set pin 13 voltage to on
+    digitalWrite(AIN2, LOW);    //set pin 12 voltage to off
+  }
+  else if (motorSpeed < 0)     //if the motor should drive backward (negative speed)
+  {
+    digitalWrite(AIN1, LOW);    //set pin 13 voltage to off
+    digitalWrite(AIN2, HIGH);   //set pin 12 voltage to on
+  }
+  else                       //if the motor should stop
+  {
+    digitalWrite(AIN1, LOW);  //set pin 13 voltage to off
+    digitalWrite(AIN2, LOW);  //set pin 12 voltage to off
+  }
+  analogWrite(PWMA, abs(motorSpeed)); //now that the motor direction is set, drive it at the entered speed
+}
+
+/********************************************************************************/
+void leftMotor(int motorSpeed) //function for driving the left motor
+{
+  if (motorSpeed > 0)        //if the motor should drive forward (positive speed)
+  {
+    digitalWrite(BIN1, HIGH); //set pin 8 voltage to on
+    digitalWrite(BIN2, LOW);  //set pin 9 voltage to off
+  }
+  else if (motorSpeed < 0)   //if the motor should drive backward (negative speed)
+  {
+    digitalWrite(BIN1, LOW);  //set pin 8 voltage to off
+    digitalWrite(BIN2, HIGH); //set pin 9 voltage to on
+  }
+  else                         //if the motor should stop
+  {
+    digitalWrite(BIN1, LOW);  //set pin 8 voltage to off
+    digitalWrite(BIN2, LOW);  //set pin 9 voltage to off
+  }
+  analogWrite(PWMB, abs(motorSpeed));  //now that the motor direction is set, drive it at the entered speed
+}
+```
 # Discussion
 
 # Conclusion 
+Tuning the settings for the PID controller in the code was pretty straight forward. Using the different inputs available for tuning the car, we were able to properly get our car to level out at a distance of 15 cm away from an object. We did encounter a few challenged when we first tried to get the car to stop. Originally, our car did not stop before contact with the wall when it was in a forward motion. To fix this, we started to change the PID controls so that it would take far less time to change from moving forward to reverse. After this issue was fixed, we ran into another, where the car would switch too quickly and start bobbing back and forth between over and under 15 cm distance from the wall. To fix this problem, we changed our code again to get a much shorter time to achieve steady state. After all these changes were made, we got a final working product using the PID values of Kp=7, Ki=3, and Kd=2. These values allowed our car to stabilize at 15 cm whether it was released at the edge of the wall or very far away. Dr. Jarro confirmed with our build that it indeed was working as intended.
