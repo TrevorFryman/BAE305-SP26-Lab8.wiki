@@ -234,6 +234,18 @@ void leftMotor(int motorSpeed) //function for driving the left motor
   analogWrite(PWMB, abs(motorSpeed));  //now that the motor direction is set, drive it at the entered speed
 }
 ```
+Once the following code was developed, we used the printed values to find and change what we needed to modify to allow our car to perform the desired task effectively. The following image shows the code used before the circuit and car was fully hooked up.
+
+<img width="450" height="600" alt="image" src="https://github.com/user-attachments/assets/2494fa08-790a-46cf-b057-859854e58192" />
+
+Image 1: Implemented Code
+
+The code mentioned and documented above was then hooked up to our car to test and replace values. The image below is the car we used to complete the project.
+
+<img width="450" height="600" alt="image" src="https://github.com/user-attachments/assets/e07a2083-35bd-4e4e-aaa2-6c40c5bde69d" />
+
+Image 2: Finished Car
+
 
 # Conclusion 
 Tuning the settings for the PID controller in the code was pretty straight forward. Using the different inputs available for tuning the car, we were able to properly get our car to level out at a distance of 15 cm away from an object. We did encounter a few challenged when we first tried to get the car to stop. Originally, our car did not stop before contact with the wall when it was in a forward motion. To fix this, we started to change the PID controls so that it would take far less time to change from moving forward to reverse. After this issue was fixed, we ran into another, where the car would switch too quickly and start bobbing back and forth between over and under 15 cm distance from the wall. To fix this problem, we changed our code again to get a much shorter time to achieve steady state. After all these changes were made, we got a final working product using the PID values of Kp=7, Ki=3, and Kd=2. These values allowed our car to stabilize at 15 cm whether it was released at the edge of the wall or very far away. Dr. Jarro confirmed with our build that it indeed was working as intended.
