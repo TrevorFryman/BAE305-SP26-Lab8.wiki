@@ -86,7 +86,7 @@ b. For a hint, use the _map function_ to adjust the PID output values of speed t
 4. Test the robot with your instructor. Try to get it to go as far as it can. 
 
 # Results
-
+Tuning the settings for the PID controller in the code was pretty straight forward. Using the different inputs available for tuning the car, we were able to properly get our car to level out at a distance of 15 cm away from an object. We did encounter a few challenged when we first tried to get the car to stop. Originally, our car did not stop before contact with the wall when it was in a forward motion. To fix this, we started to change the PID controls so that we would have less time to achieve steady state. 
 # Discussion
 
 # Conclusion 
